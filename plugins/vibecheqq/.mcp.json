@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vibecheqq": {
+      "command": "npx",
+      "args": ["-y", "vibecheqq-mcp@latest"]
+    }
+  }
+}

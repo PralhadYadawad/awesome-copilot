@@ -13,32 +13,29 @@ vibecheqq transforms GitHub Copilot from a stateless agent into an autonomous co
 - **PR quality gates** on git-changed files only
 - **Community skills** auto-detected from your tech stack
 
-## Prerequisites
+## Getting Started
 
-This plugin requires the vibecheqq MCP server. Add to your MCP config (`.vscode/mcp.json` or equivalent):
+Install the plugin — the MCP server starts automatically. No manual setup needed.
+
+For optional AI deep review, add environment variables to your MCP config:
 
 ```json
 {
   "mcpServers": {
     "vibecheqq": {
       "command": "npx",
-      "args": ["-y", "vibecheqq-mcp@latest"]
+      "args": ["-y", "vibecheqq-mcp@latest"],
+      "env": {
+        "AI_BASE_URL": "https://api.groq.com/openai/v1",
+        "AI_API_KEY": "your-key",
+        "AI_MODEL": "llama-3.3-70b-versatile"
+      }
     }
   }
 }
 ```
 
-No API key needed for regex analysis. For optional AI deep review, add environment variables:
-
-```json
-{
-  "env": {
-    "AI_BASE_URL": "https://api.groq.com/openai/v1",
-    "AI_API_KEY": "your-key",
-    "AI_MODEL": "llama-3.3-70b-versatile"
-  }
-}
-```
+No API key needed for regex analysis — it works out of the box.
 
 ## Components
 
