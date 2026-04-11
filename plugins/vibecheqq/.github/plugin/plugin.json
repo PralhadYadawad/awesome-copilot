@@ -1,0 +1,18 @@
+{
+  "name": "vibecheqq",
+  "description": "Persistent AI memory and 650+ Google Style Guide rules across 21 languages. Autonomous fix-verify loops, compressed task sync, workspace heatmaps.",
+  "version": "0.5.0",
+  "keywords": ["code-quality", "google-style-guide", "linter", "ai-memory", "mcp", "vibecheqq"],
+  "author": { "name": "Pralhad R Yadawad" },
+  "repository": "https://github.com/pyvis23/vibecheqq",
+  "license": "MIT",
+  "agents": ["./agents/vibecheqq-reviewer.agent.md"],
+  "commands": [
+    "./commands/vibecheqq-init.md",
+    "./commands/vibecheqq.md",
+    "./commands/vibecheqq-workspace.md",
+    "./commands/vibecheqq-pr.md",
+    "./commands/vibecheqq-autopilot.md"
+  ],
+  "skills": ["./skills/vibecheqq/"]
+}

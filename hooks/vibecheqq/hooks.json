@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./hook-bootstrap.cjs"
+      },
+      {
+        "type": "command",
+        "command": "./hook-context-loader.cjs"
+      },
+      {
+        "type": "command",
+        "command": "./hook-skill-suggest.cjs"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./hook-session-end.cjs"
+      }
+    ]
+  }
+}

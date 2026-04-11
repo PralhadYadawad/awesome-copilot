@@ -574,6 +574,12 @@
       "version": "1.0.0"
     },
     {
+      "name": "vibecheqq",
+      "source": "vibecheqq",
+      "description": "Persistent AI memory and 650+ Google Style Guide rules across 21 languages. Autonomous fix-verify loops, compressed task sync, workspace heatmaps.",
+      "version": "0.5.0"
+    },
+    {
       "name": "winui3-development",
       "source": "winui3-development",
       "description": "WinUI 3 and Windows App SDK development agent, instructions, and migration guide. Prevents common UWP API misuse and guides correct WinUI 3 patterns for desktop Windows apps.",
