@@ -3,21 +3,21 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "./hook-bootstrap.cjs"
+        "command": "${CLAUDE_PLUGIN_ROOT}/hook-bootstrap.cjs"
       },
       {
         "type": "command",
-        "command": "./hook-context-loader.cjs"
+        "command": "${CLAUDE_PLUGIN_ROOT}/hook-context-loader.cjs"
       },
       {
         "type": "command",
-        "command": "./hook-skill-suggest.cjs"
+        "command": "${CLAUDE_PLUGIN_ROOT}/hook-skill-suggest.cjs"
       }
     ],
     "Stop": [
       {
         "type": "command",
-        "command": "./hook-session-end.cjs"
+        "command": "${CLAUDE_PLUGIN_ROOT}/hook-session-end.cjs"
       }
     ]
   }

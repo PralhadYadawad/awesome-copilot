@@ -1,23 +1,50 @@
+<p align="center">
+  <img src="logo.png" alt="vibecheqq logo" width="120" />
+</p>
+
 # vibecheqq
 
-**Persistent AI memory and 650+ Google Style Guide rules across 21 languages.**
+**Stop re-explaining everything to your AI. Just VibeCheqq it.**
 
-vibecheqq transforms GitHub Copilot from a stateless agent into an autonomous code reviewer with persistent project memory across sessions, machines, and developers.
+Your AI forgets the project every session. It ignores your style guide. It generates 500 lines of unmaintainable code before you finish reading the diff. vibecheqq fixes all three.
+
+- **Persistent memory** -- `.vibecheqq/` committed to git. Context, conventions, tasks, session logs. Dev A works Monday, Dev B pulls Tuesday, the AI already knows.
+- **650+ Google Style Guide rules** -- 21 languages. Local regex scan in <100ms. No API key. No cloud.
+- **AI deep review** -- Catches what rules can't: misleading docstrings, logic smells, architectural anti-patterns. Gemini, OpenAI, Groq, Ollama -- or skip it entirely. Silent fallback.
+- **Autopilot** -- `/vibecheqq-autopilot` picks the worst violation, fixes it, re-verifies, repeats. Grade A or 15 iterations. No babysitting.
+- **25x less context** -- Targeted skill files (~8K tokens) instead of dumping your whole repo (200K+).
+- **Every IDE** -- One MCP server. VS Code, Cursor, Claude Code, Claude Desktop, any MCP client. Same `.vibecheqq/` memory everywhere.
+
+---
 
 ## What It Does
 
-- **650+ rules** across 21 languages enforcing every published Google Style Guide
-- **Persistent AI memory** via `.vibecheqq/` directory (committed to git)
-- **Autonomous fix-verify loops** until Grade A (90+)
-- **Workspace heatmaps** showing quality across all files
-- **PR quality gates** on git-changed files only
-- **Community skills** auto-detected from your tech stack
+### Persistent AI Memory
 
-## Getting Started
+`.vibecheqq/` is committed to git -- your AI's long-term brain:
 
-Install the plugin — the MCP server starts automatically. No manual setup needed.
+- **`context.md`** -- project purpose, tech stack, architecture, key decisions
+- **`conventions.md`** -- naming rules, patterns, team preferences
+- **`tasks.md`** -- compressed step chains for AI handoffs
+- **`session-log.md`** -- what happened last session
 
-For optional AI deep review, add environment variables to your MCP config:
+Switch machines. Switch developers. Switch IDEs. The AI picks up where the last session left off.
+
+### Executable Memory (Skills)
+
+`/vibecheqq-init` generates targeted skill files in `.vibecheqq/skills/` based on your stack -- React guidelines, Node API patterns, database schema rules. The AI loads only the relevant skill for the current task instead of your entire codebase.
+
+### Smart Skill Detection
+
+Auto-detects your stack by scanning `package.json`, `go.mod`, `Cargo.toml`, config files, and file extensions -- then suggests community skills from [awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules). Declined skills are remembered per-skill and never suggested again.
+
+---
+
+## Install
+
+The MCP server starts automatically when the plugin is enabled. No manual setup.
+
+For optional AI deep review, add env vars to `.vscode/mcp.json`:
 
 ```json
 {
@@ -35,28 +62,74 @@ For optional AI deep review, add environment variables to your MCP config:
 }
 ```
 
-No API key needed for regex analysis — it works out of the box.
+---
 
-## Components
+## Commands
 
-| Type | Name | Description |
-|------|------|-------------|
-| Agent | `vibecheqq-reviewer` | AI code reviewer with fix-verify loops |
-| Skill | `vibecheqq` | 6 MCP tools for code quality analysis |
-| Command | `/vibecheqq` | Analyze the active file |
-| Command | `/vibecheqq-init` | Set up project memory |
-| Command | `/vibecheqq-workspace` | Audit the entire project |
-| Command | `/vibecheqq-pr` | Quality gate on changed files |
-| Command | `/vibecheqq-autopilot` | Autonomous fix loop until Grade A |
-| Hook | `vibecheqq` | 4 lifecycle hooks for session automation |
+| Command | What it does |
+|---------|-------------|
+| `/vibecheqq` | Analyze the active file -- score, violations by severity, exact fixes |
+| `/vibecheqq-init` | Set up `.vibecheqq/` project memory (detects your stack, generates skill files) |
+| `/vibecheqq-workspace` | Audit the entire project -- heatmap ranked worst-to-best |
+| `/vibecheqq-pr` | Quality gate on git-changed files only |
+| `/vibecheqq-autopilot` | Autonomous fix-verify loop until Grade A (90+) |
 
-## Supported Languages
+## MCP Tools
 
-Python, JavaScript, TypeScript, Java, Go, C++, Kotlin, Dart, Swift, Objective-C, C#, Shell, R, HTML, CSS, Markdown, JSON, XML, Vimscript, Lisp, Angular
+| Tool | Purpose |
+|------|---------|
+| `vibecheqq_file` | Regex + AI review -- score, violations, exact fixes |
+| `vibecheqq_workspace` | Scan directory -- heatmap, score trends, badge |
+| `list_rules` | Browse all 650+ rules by language |
+| `scaffold_vibecheqq` | Create `.vibecheqq/` from guided questions |
+| `vibecheqq_pr` | PR quality gate on git diff |
+| `suggest_skills` | Auto-detect stack, fetch community skills |
+
+## The Agent
+
+`@vibecheqq-reviewer` is a specialized code reviewer persona that:
+
+1. Scans code using `vibecheqq_file` -- gets score, violations, fix suggestions
+2. Fixes by severity -- critical first, low last
+3. Re-verifies after every fix -- never assumes fixes are clean
+4. Updates `.vibecheqq/tasks.md` automatically
+
+## Hooks
+
+4 hooks fire automatically -- no manual invocation needed:
+
+| Hook | When | Action |
+|------|------|--------|
+| Bootstrap | Session start | Suggests `.vibecheqq/` setup if missing |
+| Context Loader | Session start | Reads conventions + loads matching skill for the current task |
+| Skill Suggest | Session start | Auto-detects stack, suggests community skills for new frameworks |
+| Session Sync | Session end | Updates session-log.md, reminds AI to sync tasks.md |
+
+## Under the Hood
+
+- **Hardened Tokenizer** -- Strips comments and strings before regex analysis, eliminating false positives
+- **Smart Chunking** -- Large files are auto-split into semantic chunks for AI review
+- **`.vibecheqq/ignore`** -- Skip generated files, vendored code, or directories you don't control
+
+## Cross-Platform
+
+vibecheqq isn't locked to one IDE. One MCP server, every platform:
+
+| Platform | How |
+|----------|-----|
+| VS Code + Copilot | This plugin (hooks + agent + commands) |
+| Cursor | Plugin with hooks, agent, commands, .cursorrules |
+| Claude Code | Plugin with hooks, skills, commands |
+| Claude Desktop | MCP config in `claude_desktop_config.json` |
+| Any MCP client | `npx -y vibecheqq-mcp@latest` |
+
+The `.vibecheqq/` memory directory is shared across all platforms via git.
+
+---
 
 ## Links
 
-- [GitHub](https://github.com/pyvis23/vibecheqq)
+- [GitHub](https://github.com/PralhadYadawad/vibecheqq)
 - [npm](https://www.npmjs.com/package/vibecheqq-mcp)
 
 **License**: MIT
